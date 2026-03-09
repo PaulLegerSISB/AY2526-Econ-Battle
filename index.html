@@ -1,0 +1,1201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Paul Bucks: Final Campaign - Ultimate Edition</title>
+    <style>
+        :root { 
+            --blue: #63b3ed; 
+            --red: #e53e3e; 
+            --green: #48bb78; 
+            --gold: #f6e05e; 
+            --purple: #9f7aea; 
+            --dark: #1a202c;
+            --darker: #0f1419;
+        }
+        
+        * { box-sizing: border-box; }
+        
+        body { 
+            background: linear-gradient(135deg, #000000 0%, #1a0033 50%, #000000 100%);
+            color: white; 
+            font-family: 'Segoe UI', 'Arial', sans-serif; 
+            text-align: center; 
+            margin: 0; 
+            overflow: hidden; 
+            height: 100vh; 
+            position: relative;
+        }
+        
+        /* Animated background particles */
+        .particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+        
+        .particle {
+            position: absolute;
+            width: 3px;
+            height: 3px;
+            background: rgba(99, 179, 237, 0.5);
+            border-radius: 50%;
+            animation: float 15s infinite;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0) translateX(0); opacity: 0; }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { transform: translateY(-100vh) translateX(50px); opacity: 0; }
+        }
+        
+        .container { 
+            width: 98%; 
+            max-width: 1600px; 
+            margin: 0 auto; 
+            padding: 5px; 
+            height: 100%; 
+            display: flex; 
+            flex-direction: column;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .box { 
+            background: linear-gradient(145deg, #1a202c 0%, #2d3748 100%);
+            padding: 15px; 
+            border-radius: 15px; 
+            border: 3px solid #4a5568; 
+            margin-bottom: 8px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .box::before {
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            right: -2px;
+            bottom: -2px;
+            background: linear-gradient(45deg, var(--blue), var(--purple), var(--red), var(--gold));
+            border-radius: 15px;
+            opacity: 0;
+            z-index: -1;
+            transition: opacity 0.3s;
+        }
+        
+        .box:hover::before {
+            opacity: 0.3;
+        }
+        
+        .btn { 
+            font-size: 1.5rem; 
+            padding: 15px; 
+            margin: 5px; 
+            border-radius: 12px; 
+            cursor: pointer; 
+            border: none; 
+            border-bottom: 4px solid rgba(0,0,0,0.3); 
+            font-weight: bold; 
+            min-width: 45%; 
+            transition: all 0.2s ease;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.3);
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+        
+        .btn:hover::before {
+            width: 300px;
+            height: 300px;
+        }
+        
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
+        }
+        
+        .btn:active { 
+            transform: translateY(3px); 
+            border-bottom-width: 1px; 
+        }
+        
+        .action-bar { 
+            display: flex; 
+            justify-content: center; 
+            gap: 5px; 
+            flex-wrap: nowrap; 
+            margin-top: 10px; 
+        }
+        
+        .small-btn { 
+            flex: 1; 
+            min-width: 110px; 
+            font-size: 1rem; 
+            padding: 10px; 
+        }
+        
+        .team-bar { 
+            display: flex; 
+            justify-content: center; 
+            gap: 10px; 
+            margin-bottom: 10px; 
+        }
+        
+        .team-card { 
+            flex: 1; 
+            padding: 10px; 
+            border: 3px solid #4a5568; 
+            border-radius: 12px; 
+            background: linear-gradient(135deg, #111 0%, #1a1a2e 100%);
+            font-size: 1.2rem;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+        
+        .team-card::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, transparent 0%, rgba(99, 179, 237, 0.1) 100%);
+            opacity: 0;
+            transition: opacity 0.3s;
+            pointer-events: none;
+            border-radius: 12px;
+        }
+        
+        .team-card:hover::after {
+            opacity: 1;
+        }
+        
+        .active-team { 
+            border: 5px solid var(--gold); 
+            box-shadow: 0 0 30px var(--gold), inset 0 0 20px rgba(246, 224, 94, 0.2);
+            background: linear-gradient(135deg, #222 0%, #332200 100%);
+            transform: scale(1.05);
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { box-shadow: 0 0 30px var(--gold); }
+            50% { box-shadow: 0 0 50px var(--gold), 0 0 20px var(--gold) inset; }
+        }
+        
+        /* Boss HP Bar with gradient */
+        #boss-hp-container { 
+            width: 100%; 
+            height: 45px; 
+            background: linear-gradient(90deg, #1a1a1a 0%, #333 50%, #1a1a1a 100%);
+            border-radius: 10px; 
+            overflow: hidden; 
+            border: 3px solid var(--red); 
+            margin-bottom: 5px;
+            box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.8), 0 0 20px rgba(229, 62, 62, 0.5);
+            position: relative;
+        }
+        
+        #boss-hp-container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 50%;
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.2) 0%, transparent 100%);
+            pointer-events: none;
+        }
+        
+        #boss-hp-bar { 
+            width: 100%; 
+            height: 100%; 
+            background: linear-gradient(90deg, #ff0000 0%, #ff6600 50%, #ff0000 100%);
+            transition: width 0.5s ease-out;
+            position: relative;
+            box-shadow: 0 0 20px rgba(255, 0, 0, 0.8);
+            animation: hpPulse 2s infinite;
+        }
+        
+        @keyframes hpPulse {
+            0%, 100% { filter: brightness(1); }
+            50% { filter: brightness(1.3); }
+        }
+        
+        #boss-hp-bar::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(90deg, 
+                transparent 0%, 
+                rgba(255, 255, 255, 0.3) 50%, 
+                transparent 100%);
+            animation: shimmer 2s infinite;
+        }
+        
+        @keyframes shimmer {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+        
+        .overlay { 
+            position: fixed; 
+            top: 0; 
+            left: 0; 
+            width: 100%; 
+            height: 100%; 
+            background: radial-gradient(circle, rgba(0, 0, 0, 0.9) 0%, rgba(0, 0, 0, 0.98) 100%);
+            display: flex; 
+            flex-direction: column; 
+            justify-content: center; 
+            align-items: center; 
+            z-index: 1000;
+            backdrop-filter: blur(10px);
+        }
+        
+        .event-img { 
+            width: 300px; 
+            height: 300px; 
+            object-fit: contain; 
+            border-radius: 20px; 
+            margin-bottom: 20px; 
+            border: 5px solid white;
+            box-shadow: 0 10px 50px rgba(255, 255, 255, 0.3);
+            animation: imageFloat 3s ease-in-out infinite;
+        }
+        
+        @keyframes imageFloat {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+        
+        #timer-display { 
+            font-size: 3.5rem; 
+            font-weight: bold; 
+            color: var(--gold); 
+            margin: 0;
+            text-shadow: 0 0 20px rgba(246, 224, 94, 0.8), 0 0 40px rgba(246, 224, 94, 0.4);
+            animation: timerGlow 1s infinite;
+        }
+        
+        @keyframes timerGlow {
+            0%, 100% { text-shadow: 0 0 20px rgba(246, 224, 94, 0.8); }
+            50% { text-shadow: 0 0 30px rgba(246, 224, 94, 1), 0 0 50px rgba(246, 224, 94, 0.6); }
+        }
+        
+        #combat-log { 
+            font-size: 2rem; 
+            color: var(--gold); 
+            height: 35px; 
+            margin-bottom: 5px; 
+            font-weight: bold;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.8);
+            animation: textPulse 1.5s infinite;
+        }
+        
+        @keyframes textPulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.7; }
+        }
+        
+        .ttt-grid { 
+            display: grid; 
+            grid-template-columns: repeat(3, 110px); 
+            grid-template-rows: repeat(3, 110px); 
+            gap: 12px; 
+            margin-top: 20px;
+            perspective: 1000px;
+        }
+        
+        .ttt-cell { 
+            width: 110px; 
+            height: 110px; 
+            background: linear-gradient(135deg, #2d3748 0%, #1a202c 100%);
+            border-radius: 15px; 
+            display: flex; 
+            align-items: center; 
+            justify-content: center; 
+            font-size: 3.5rem; 
+            font-weight: bold; 
+            cursor: pointer; 
+            border: 3px solid #4a5568;
+            transition: all 0.3s ease;
+            transform-style: preserve-3d;
+        }
+        
+        .ttt-cell:hover {
+            transform: translateY(-5px) rotateX(10deg);
+            box-shadow: 0 10px 30px rgba(99, 179, 237, 0.5);
+            border-color: var(--blue);
+        }
+        
+        .shake { 
+            animation: shake 0.3s infinite; 
+        }
+        
+        @keyframes shake { 
+            0% { transform: translate(1px, 1px) rotate(0deg); } 
+            20% { transform: translate(-3px, 0px) rotate(-1deg); } 
+            40% { transform: translate(3px, 2px) rotate(1deg); } 
+            60% { transform: translate(-1px, -1px) rotate(0deg); } 
+            80% { transform: translate(1px, 2px) rotate(1deg); }
+            100% { transform: translate(1px, -2px) rotate(-1deg); } 
+        }
+        
+        .void-bg { 
+            background: radial-gradient(circle, #2d004d 0%, #1a0033 30%, #000000 100%) !important; 
+            animation: pulseVoid 4s infinite; 
+        }
+        
+        @keyframes pulseVoid { 
+            0% { opacity: 0.8; } 
+            50% { opacity: 1; } 
+            100% { opacity: 0.8; } 
+        }
+        
+        /* Boss Graphics */
+        .boss-icon {
+            font-size: 8rem;
+            margin-bottom: 20px;
+            animation: bossFloat 3s ease-in-out infinite;
+            filter: drop-shadow(0 0 30px rgba(229, 62, 62, 0.8));
+        }
+        
+        @keyframes bossFloat {
+            0%, 100% { transform: translateY(0) scale(1); }
+            50% { transform: translateY(-30px) scale(1.1); }
+        }
+        
+        .boss-round-1 .boss-icon::before { content: '🎓'; }
+        .boss-round-2 .boss-icon::before { content: '📊'; }
+        .boss-round-3 .boss-icon::before { content: '🌑'; }
+        
+        /* Fade in animations */
+        .fade-in {
+            animation: fadeIn 0.5s ease-in;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.9); }
+            to { opacity: 1; transform: scale(1); }
+        }
+        
+        /* Title glow effect */
+        h1 {
+            text-shadow: 0 0 10px var(--gold), 0 0 20px var(--gold), 0 0 30px var(--gold);
+            animation: titleGlow 2s infinite;
+        }
+        
+        @keyframes titleGlow {
+            0%, 100% { text-shadow: 0 0 10px var(--gold); }
+            50% { text-shadow: 0 0 20px var(--gold), 0 0 40px var(--gold); }
+        }
+        
+        /* Status text animations */
+        .status-success {
+            color: var(--green);
+            animation: successPulse 0.5s ease-in-out;
+        }
+        
+        .status-fail {
+            color: var(--red);
+            animation: failShake 0.5s ease-in-out;
+        }
+        
+        @keyframes successPulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+        }
+        
+        @keyframes failShake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-10px); }
+            75% { transform: translateX(10px); }
+        }
+        
+        /* Question option hover effects */
+        .option-btn {
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .option-btn::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            background: radial-gradient(circle, rgba(255,255,255,0.3) 0%, transparent 70%);
+            transform: translate(-50%, -50%);
+            border-radius: 50%;
+            transition: width 0.6s, height 0.6s;
+        }
+        
+        .option-btn:hover::after {
+            width: 400px;
+            height: 400px;
+        }
+
+        /* Streak counter */
+        #streak-display {
+            font-size: 2rem;
+            color: var(--purple);
+            font-weight: bold;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.8);
+            margin-bottom: 5px;
+        }
+
+        /* Power-up effects */
+        .powerup-active {
+            animation: powerupGlow 1s infinite;
+        }
+
+        @keyframes powerupGlow {
+            0%, 100% { filter: brightness(1); }
+            50% { filter: brightness(1.5) drop-shadow(0 0 10px currentColor); }
+        }
+
+        /* Combo meter */
+        #combo-meter {
+            height: 25px;
+            background: #2d3748;
+            border-radius: 10px;
+            overflow: hidden;
+            margin-bottom: 5px;
+            border: 2px solid var(--purple);
+        }
+
+        #combo-bar {
+            height: 100%;
+            background: linear-gradient(90deg, var(--purple) 0%, var(--blue) 100%);
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+
+        /* Difficulty indicator */
+        .difficulty-badge {
+            display: inline-block;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 1rem;
+            font-weight: bold;
+            margin: 0 5px;
+        }
+
+        .diff-easy { background: var(--green); }
+        .diff-medium { background: var(--gold); color: #000; }
+        .diff-hard { background: var(--red); }
+    </style>
+</head>
+<body>
+
+<div class="particles" id="particles"></div>
+
+<div id="main-body" class="container">
+    <div id="menu-screen" class="box fade-in" style="flex-grow: 1; overflow-y: auto;">
+        <h1 style="font-size: 3.5rem; color: var(--gold); margin-bottom: 10px;">⚔️ IGCSE BATTLE ARENA ⚔️</h1>
+        <p style="font-size: 1.4rem; color: var(--blue); margin-bottom: 10px;">
+            <span class="difficulty-badge diff-easy">ROUND 1: 500 HP</span>
+            <span class="difficulty-badge diff-medium">ROUND 2: 1500 HP</span>
+            <span class="difficulty-badge diff-hard">ROUND 3: 4000 HP</span>
+        </p>
+        <p style="font-size: 1.1rem; color: var(--purple); margin-bottom: 20px;">
+            🎯 Streak Bonuses • 💥 Combo System • ⚡ Power-ups
+        </p>
+
+        <div style="background: rgba(0,0,0,0.3); padding: 15px; border-radius: 10px; margin-bottom: 20px; border: 2px solid var(--blue);">
+            <h2 style="color: var(--gold); margin-top: 0; font-size: 1.8rem;">Setup Teams</h2>
+            <div style="display: flex; justify-content: center; gap: 10px; margin-bottom: 15px;">
+                <button class="btn small-btn" style="background: #2d3748;" onclick="setTeamCount(2, this)">2 Teams</button>
+                <button class="btn small-btn" style="background: #2d3748;" onclick="setTeamCount(3, this)">3 Teams</button>
+                <button class="btn small-btn" style="background: var(--blue);" onclick="setTeamCount(4, this)" id="btn-team-4">4 Teams</button>
+                <button class="btn small-btn" style="background: #2d3748;" onclick="setTeamCount(5, this)">5 Teams</button>
+                <button class="btn small-btn" style="background: #2d3748;" onclick="setTeamCount(6, this)">6 Teams</button>
+            </div>
+            <div id="team-name-inputs" style="display: flex; flex-wrap: wrap; justify-content: center; gap: 10px;"></div>
+        </div>
+
+        <h2 style="color: var(--green);">Select Category to Start:</h2>
+        <div id="cat-list" style="display: flex; flex-wrap: wrap; justify-content: center; gap: 10px;"></div>
+    </div>
+
+    <div id="event-screen" class="overlay" style="display:none;">
+        <div class="boss-icon"></div>
+        <img id="event-image" class="event-img" src="" style="display:none;">
+        <div id="event-status" style="font-size: 4.5rem; font-weight: bold; text-transform: uppercase; text-shadow: 0 0 20px currentColor;"></div>
+        <div id="event-next" style="font-size: 2.5rem; color: var(--blue); margin-top: 15px; text-shadow: 0 2px 10px rgba(0,0,0,0.8);"></div>
+    </div>
+
+    <div id="ttt-screen" class="overlay" style="display:none;">
+        <h1 style="font-size: 3.5rem; color: var(--red);">🎯 DODGE THE HIT! 🎯</h1>
+        <p style="font-size: 1.5rem; color: var(--gold);">The AI might make a mistake!</p>
+        <div class="ttt-grid" id="ttt-grid"></div>
+        <div id="ttt-message" style="font-size: 2rem; margin-top: 20px; color: var(--gold);"></div>
+    </div>
+
+    <div id="battle-screen" style="display:none; flex-grow: 1;">
+        <div class="team-bar" id="teams-ui"></div>
+        <div class="box boss-round-1" id="boss-box">
+            <div id="streak-display">🔥 STREAK: 0</div>
+            <div id="combo-meter"><div id="combo-bar"></div></div>
+            <div id="boss-hp-container"><div id="boss-hp-bar"></div></div>
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+                <h2 id="round-info" style="color: var(--blue); font-size: 1.6rem; margin: 0; text-shadow: 0 2px 10px rgba(0,0,0,0.8);">⚔️ ROUND 1/3</h2>
+                <div id="timer-display">12s</div>
+                <h2 id="boss-hp-text" style="font-size: 1.8rem; color: var(--red); margin: 0; text-shadow: 0 2px 10px rgba(0,0,0,0.8);">HP: 500/500</h2>
+            </div>
+        </div>
+        <div id="combat-log">SELECT AN ANSWER!</div>
+        <div class="box">
+            <p id="q-text" style="font-size: 2.2rem; font-weight: bold; margin-bottom: 15px; text-shadow: 0 2px 5px rgba(0,0,0,0.5);"></p>
+            <div id="options-grid" style="display: flex; flex-wrap: wrap; justify-content: center; gap: 10px;"></div>
+            <div class="action-bar">
+                <button class="btn small-btn" style="background: linear-gradient(135deg, var(--purple) 0%, #7c3aed 100%);" onclick="gambleTurn()">💰 GAMBLE</button>
+                <button class="btn small-btn" style="background: linear-gradient(135deg, #2d3748 0%, #4a5568 100%);" onclick="buySkip()">⏭️ SKIP ($50)</button>
+                <button class="btn small-btn" style="background: linear-gradient(135deg, #2d3748 0%, #4a5568 100%);" onclick="addTime()">⏳ TIME ($25)</button>
+                <button class="btn small-btn" style="background: linear-gradient(135deg, #2d3748 0%, #4a5568 100%);" onclick="buyHP()">❤️ +10HP ($25)</button>
+                <button class="btn small-btn" style="background: linear-gradient(135deg, var(--green) 0%, #38a169 100%);" onclick="reviveOther()">👼 REVIVE ($100)</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="proud-screen" class="overlay" style="display:none;">
+        <div style="font-size: 10rem; margin-bottom: 30px; animation: bossFloat 2s ease-in-out infinite;">🏆</div>
+        <img id="victory-image" src="proudimage.png" style="width: 400px; border: 5px solid var(--gold); border-radius: 20px; box-shadow: 0 10px 50px rgba(246, 224, 94, 0.5); margin-bottom: 30px;">
+        <h1 id="win-message" style="font-size: 4.5rem; color: var(--gold); text-shadow: 0 0 20px var(--gold); margin-bottom: 30px;"></h1>
+        <div id="final-stats" style="font-size: 1.5rem; color: var(--blue); margin-bottom: 30px;"></div>
+        <button id="home-btn" class="btn" style="background: linear-gradient(135deg, var(--blue) 0%, #4299e1 100%); font-size: 2rem; padding: 20px 40px;" onclick="location.reload()">🏠 RETURN HOME</button>
+    </div>
+</div>
+
+<audio id="sfx-fart" src="fart.mp3"></audio>
+<audio id="sfx-zombie" src="zombie.mp3"></audio>
+<audio id="sfx-proud" src="proud.mp3" loop></audio>
+<audio id="sfx-boss" src="boss.mp3" loop></audio>
+<audio id="sfx-yay" src="yay.mp3"></audio>
+<audio id="sfx-ohno" src="ohno.mp3"></audio>
+
+<script>
+    createParticles();
+
+    // 240 QUESTION BANK
+    const IGCSE_BANK = {
+        "1. The basic economic problem": [
+            {q: "What is the primary cause of the economic problem?", a: ["Infinite resources", "Unlimited wants vs limited resources", "Falling prices", "High taxes"], c: 1},
+            {q: "Which best defines opportunity cost?", a: ["Total financial cost", "Next best alternative foregone", "The price of labor", "Government spending"], c: 1},
+            {q: "What are the four factors of production?", a: ["Land, Labor, Capital, Enterprise", "Money, Power, Labor, Tech", "Gold, Oil, Land, Water", "Interest, Rent, Wages, Profit"], c: 0},
+            {q: "Which factor of production earns 'profit'?", a: ["Land", "Labor", "Capital", "Enterprise"], c: 3},
+            {q: "Which factor of production earns 'interest'?", a: ["Land", "Labor", "Capital", "Enterprise"], c: 2},
+            {q: "Which earns 'rent'?", a: ["Land", "Labor", "Capital", "Enterprise"], c: 0},
+            {q: "Which earns 'wages'?", a: ["Land", "Labor", "Capital", "Enterprise"], c: 1},
+            {q: "An outward shift of the PPC indicates:", a: ["Economic growth", "A recession", "Higher unemployment", "Inflation"], c: 0},
+            {q: "A movement along a PPC shows a change in:", a: ["Efficiency", "Resource quantity", "Opportunity cost", "Technology"], c: 2},
+            {q: "Capital as a factor of production refers to:", a: ["Cash", "Man-made aids to production", "Personal wealth", "Labor effort"], c: 1},
+            {q: "Who makes decisions in a planned economy?", a: ["Consumers", "Businesses", "The Government", "Foreigners"], c: 2},
+            {q: "Enterprise refers to the ability to:", a: ["Work long hours", "Organize other factors and take risks", "Save money", "Use machinery"], c: 1},
+            {q: "Points inside the PPC are:", a: ["Efficient", "Inefficient", "Impossible", "Maximum"], c: 1},
+            {q: "Points on the PPC boundary are:", a: ["Inefficient", "Efficient", "Unattainable", "Falling"], c: 1},
+            {q: "Points outside the PPC are:", a: ["Efficient", "Inefficient", "Currently unattainable", "Easy to reach"], c: 2},
+            {q: "An example of a 'need' is:", a: ["Smartphone", "Water", "Designer clothes", "Video games"], c: 1},
+            {q: "Which is a 'want'?", a: ["Basic shelter", "Clothing", "Diamond ring", "Nutritious food"], c: 2},
+            {q: "Microeconomics focuses on:", a: ["National GDP", "Individual markets", "Global inflation", "Exchange rates"], c: 1},
+            {q: "Macroeconomics focuses on:", a: ["A single firm", "Aggregates like total employment", "Local shops", "One product"], c: 1},
+            {q: "Resource allocation answers:", a: ["What to produce?", "How to produce?", "For whom to produce?", "All of these"], c: 3},
+            {q: "Specialization leads to:", a: ["Higher efficiency", "Higher costs", "Slower production", "More waste"], c: 0},
+            {q: "A drawback of specialization for workers is:", a: ["High wages", "Boredom/Repetition", "More skills", "Less effort"], c: 1},
+            {q: "Which factor is most mobile?", a: ["Land", "Labor", "Capital", "Enterprise"], c: 2},
+            {q: "Geographical mobility of labor is limited by:", a: ["Lack of skills", "Family ties/Housing costs", "High wages", "Technology"], c: 1},
+            {q: "Occupational mobility is limited by:", a: ["Language barriers", "Lack of training/skills", "Cheap transport", "Vacations"], c: 1},
+            {q: "What is an 'economic good'?", a: ["One that is free", "One that has an opportunity cost", "Air", "Sunlight"], c: 1},
+            {q: "A 'free good' is characterized by:", a: ["High price", "No opportunity cost", "Scarcity", "Government provision"], c: 1},
+            {q: "Market economies rely on:", a: ["The price mechanism", "Planning", "Tradition", "Rationing"], c: 0},
+            {q: "In a mixed economy, resources are owned by:", a: ["Just the state", "Just individuals", "Both state and individuals", "Foreign firms"], c: 2},
+            {q: "Which is a 'Public Good'?", a: ["Netflix", "Street lighting", "Chocolate", "Bus ticket"], c: 1},
+            {q: "Private goods are:", a: ["Non-excludable", "Excludable and rival", "Provided for free", "Shared by all"], c: 1},
+            {q: "Opportunity cost of a consumer buying a shirt is:", a: ["The money paid", "The shoes they didn't buy", "The time spent", "The tax paid"], c: 1},
+            {q: "What is 'Investment' in economics?", a: ["Saving money", "Buying shares", "Spending on capital goods", "Gambling"], c: 2},
+            {q: "Economic growth is best shown by:", a: ["Moving inside the PPC", "Moving along the PPC", "Outward shift of the PPC", "Downward shift"], c: 2},
+            {q: "Productive efficiency occurs on:", a: ["Inside the PPC", "The PPC boundary", "Outside the PPC", "At the origin"], c: 1},
+            {q: "Land includes:", a: ["Factories", "Natural resources", "Tractors", "Computers"], c: 1},
+            {q: "Labor includes:", a: ["Mental and physical effort", "Only physical work", "Robots", "Tools"], c: 0},
+            {q: "Fixed capital includes:", a: ["Raw materials", "Finished goods", "Machinery and buildings", "Cash"], c: 2},
+            {q: "Working capital includes:", a: ["Trucks", "Raw materials and stocks", "Land", "Patents"], c: 1},
+            {q: "The reward for Land is called:", a: ["Profit", "Rent", "Interest", "Wages"], c: 1}
+        ],
+        "2. The allocation of resources": [
+            {q: "Market equilibrium occurs where:", a: ["Demand exceeds supply", "Supply exceeds demand", "Demand equals supply", "Price is at its maximum"], c: 2},
+            {q: "Law of demand states that as price rises:", a: ["Demand rises", "Quantity demanded falls", "Supply falls", "No change"], c: 1},
+            {q: "If the price of a substitute falls, demand for the original good will:", a: ["Rise", "Fall", "Stay same", "Become zero"], c: 1},
+            {q: "Complementary goods are:", a: ["Used instead", "Used together", "Similar goods", "Luxury goods"], c: 1},
+            {q: "A move to the right in the demand curve means:", a: ["Decrease in demand", "Increase in demand", "Fall in price", "Rise in price"], c: 1},
+            {q: "PED stands for:", a: ["Price Elasticity of Demand", "Production Ease Data", "Price Entry Demand", "Private Economic Debt"], c: 0},
+            {q: "If PED > 1, demand is:", a: ["Inelastic", "Elastic", "Unitary", "Perfectly fixed"], c: 1},
+            {q: "Inelastic demand means consumers are:", a: ["Highly sensitive to price", "Not very sensitive to price", "Not buying at all", "Only buying luxury goods"], c: 1},
+            {q: "Maximum price controls often lead to:", a: ["Surpluses", "Shortages", "Market efficiency", "Higher profits"], c: 1},
+            {q: "Minimum price controls (Floor) often lead to:", a: ["Shortages", "Surpluses", "Lower wages", "Increased demand"], c: 1},
+            {q: "Supply is defined as:", a: ["What people want", "Amount producers are willing to sell", "Inventory in a warehouse", "Total production cost"], c: 1},
+            {q: "A shift left of the supply curve is caused by:", a: ["New technology", "Rise in production costs", "Lower taxes", "Fall in raw material prices"], c: 1},
+            {q: "If a good has many substitutes, its demand is usually:", a: ["Inelastic", "Elastic", "Fixed", "Zero"], c: 1},
+            {q: "The 'price mechanism' allocates resources through:", a: ["Government decree", "Supply and demand", "Charity", "Luck"], c: 1},
+            {q: "A surplus exists when:", a: ["P > Equilibrium Price", "P < Equilibrium Price", "D > S", "Taxes are low"], c: 0},
+            {q: "Market clearing price is another name for:", a: ["Equilibrium", "Maximum price", "Subsidy", "Tax"], c: 0},
+            {q: "Which shift occurs if income rises for an inferior good?", a: ["D shifts right", "D shifts left", "S shifts right", "S shifts left"], c: 1},
+            {q: "Which shift occurs if income rises for a normal good?", a: ["D shifts right", "D shifts left", "S shifts right", "S shifts left"], c: 0},
+            {q: "PES stands for:", a: ["Price Elasticity of Supply", "Product Entry Scale", "Public Economic Sale", "Price Energy Supply"], c: 0},
+            {q: "Elastic supply means producers can:", a: ["Change output easily", "Not change output", "Only sell at high prices", "Ignore costs"], c: 0},
+            {q: "Supply is more elastic in the:", a: ["Short run", "Long run", "Momentary period", "Winter"], c: 1},
+            {q: "A 'subsidy' shifts the supply curve:", a: ["Left", "Right", "Down", "Nowhere"], c: 1},
+            {q: "Adverts aim to make demand:", a: ["More elastic", "More inelastic", "Decrease", "Zero"], c: 1},
+            {q: "Public goods are non-rival, meaning:", a: ["They are free", "One person's use doesn't reduce availability for others", "Government owns them", "Only the poor use them"], c: 1},
+            {q: "Public goods are non-excludable, meaning:", a: ["You must pay to use", "You cannot stop people using them", "They are rare", "They are private"], c: 1},
+            {q: "Externalities are costs or benefits to:", a: ["The producer", "The consumer", "A third party", "The government"], c: 2},
+            {q: "Pollution is an example of:", a: ["External benefit", "External cost", "Private cost", "Social benefit"], c: 1},
+            {q: "Social Cost =", a: ["Private Cost + External Cost", "External Cost only", "Private Cost only", "Tax revenue"], c: 0},
+            {q: "Social Benefit =", a: ["Private Benefit + External Benefit", "Price of the good", "Tax revenue", "Total cost"], c: 0},
+            {q: "Market failure occurs when:", a: ["Firms make profit", "Resources are allocated inefficiently", "Prices are stable", "Competition is high"], c: 1},
+            {q: "Which is a merit good?", a: ["Cigarettes", "Education", "Alcohol", "Fast food"], c: 1},
+            {q: "Demerit goods are usually:", a: ["Under-consumed", "Over-consumed", "Not taxed", "Non-rival"], c: 1},
+            {q: "Merit goods are usually:", a: ["Over-consumed", "Under-consumed", "Banned", "Excludable only"], c: 1},
+            {q: "Governments provide public goods because:", a: ["They are profitable", "Private sector won't due to free-rider problem", "They are easy to make", "Voters want them"], c: 1},
+            {q: "Externalities lead to:", a: ["Efficiency", "Market failure", "Perfect competition", "Lower taxes"], c: 1},
+            {q: "Education provides:", a: ["Private benefits only", "Positive externalities", "Negative externalities", "Zero benefit"], c: 1},
+            {q: "Information failure means:", a: ["Consumers have full knowledge", "Consumers lack knowledge to make best choice", "The internet is down", "Ads are banned"], c: 1},
+            {q: "Monopoly power can lead to:", a: ["Lower prices", "Efficiency", "Market failure", "More competition"], c: 2},
+            {q: "To correct negative externalities, govt might:", a: ["Give subsidies", "Impose taxes", "Lower prices", "Increase demand"], c: 1},
+            {q: "To encourage merit goods, govt might:", a: ["Tax them", "Provide subsidies", "Ban them", "Ignore them"], c: 1}
+        ],
+        "3. Microeconomic decision makers": [
+            {q: "What is a primary function of a trade union?", a: ["To maximize firm profits", "To protect workers' rights", "To set national tax rates", "To manage central banks"], c: 1},
+            {q: "A stock exchange is a market for:", a: ["Labor", "Foreign currency", "Shares", "Raw materials"], c: 2},
+            {q: "A Public Limited Company (PLC) can sell shares to:", a: ["Only family", "Only existing partners", "The general public", "The government only"], c: 2},
+            {q: "Fixed costs are those that:", a: ["Change with output", "Do not change with output", "Are always zero", "Only apply to labor"], c: 1},
+            {q: "Variable costs change when:", a: ["Rent increases", "Output changes", "Tax rates fall", "The manager retires"], c: 1},
+            {q: "Total Cost =", a: ["FC - VC", "FC + VC", "FC / VC", "Price x Quantity"], c: 1},
+            {q: "Average Cost =", a: ["Total Cost / Output", "FC + VC", "Total Revenue / Output", "Price x Quantity"], c: 0},
+            {q: "Total Revenue is calculated as:", a: ["Price + Quantity", "Price x Quantity", "Price / Quantity", "Costs + Profit"], c: 1},
+            {q: "Average Revenue is equal to:", a: ["Total Cost", "Price", "Profit", "Total Revenue"], c: 1},
+            {q: "Profit =", a: ["Revenue - Cost", "Revenue + Cost", "Price x Quantity", "Tax - Cost"], c: 0},
+            {q: "Which bank is responsible for issuing banknotes?", a: ["Commercial bank", "Investment bank", "Central bank", "Savings bank"], c: 2},
+            {q: "A sole trader has:", a: ["Limited liability", "Unlimited liability", "Multiple partners", "A board of directors"], c: 1},
+            {q: "Partnerships usually consist of:", a: ["1 person", "2 to 20 people", "Unlimited people", "Only family"], c: 1},
+            {q: "Limited liability means owners lose only:", a: ["Their house", "Their investment", "Their salary", "Nothing"], c: 1},
+            {q: "Labor productivity is measured by:", a: ["Hours worked", "Output per worker", "Total wages paid", "Number of employees"], c: 1},
+            {q: "Division of labor is another name for:", a: ["Working in teams", "Specialization", "Firing workers", "Managing staff"], c: 1},
+            {q: "A person with high skills usually earns:", a: ["Less money", "More money", "Average money", "Zero money"], c: 1},
+            {q: "Collective bargaining is done by:", a: ["Managers", "Trade Unions", "Central Banks", "The Government"], c: 1},
+            {q: "A 'strike' is a form of:", a: ["Legal action", "Industrial action", "Promotion", "Training"], c: 1},
+            {q: "Central banks manage:", a: ["Savings accounts", "Monetary policy", "Car loans", "Mortgages"], c: 1},
+            {q: "Commercial banks manage:", a: ["Interest rates for nation", "Checking/Savings for individuals", "Banknotes", "Budget surplus"], c: 1},
+            {q: "A mortgage is a loan for:", a: ["A car", "Education", "Property/House", "A vacation"], c: 2},
+            {q: "Disposable income is income after:", a: ["Savings", "Taxes and adding benefits", "Rent", "Buying food"], c: 1},
+            {q: "As income rises, the proportion spent on food:", a: ["Rises", "Falls", "Stays same", "Becomes zero"], c: 1},
+            {q: "Borrowing is more expensive when:", a: ["Interest rates are low", "Interest rates are high", "Inflation is zero", "Taxes fall"], c: 1},
+            {q: "Saving is more attractive when:", a: ["Interest rates fall", "Interest rates rise", "Prices rise fast", "Wages fall"], c: 1},
+            {q: "Internal growth of a firm happens by:", a: ["Merger", "Takeover", "Reinvesting profits", "Franchising"], c: 2},
+            {q: "Horizontal integration is joining with:", a: ["A supplier", "A customer", "A firm in the same stage of production", "A random industry"], c: 2},
+            {q: "Vertical integration back involves joining with:", a: ["A supplier", "A customer", "A competitor", "A retail outlet"], c: 0},
+            {q: "Vertical integration forward involves joining with:", a: ["A supplier", "A retail outlet/customer", "A rival", "Raw material provider"], c: 1},
+            {q: "Conglomerate integration is joining with:", a: ["A rival", "A supplier", "A firm in an unrelated industry", "A customer"], c: 2},
+            {q: "Economies of scale lead to:", a: ["Higher average costs", "Lower average costs", "Higher prices", "Lower efficiency"], c: 1},
+            {q: "Internal economies of scale include:", a: ["Better local transport", "Technical and Marketing economies", "Skilled local labor", "Industry trade journals"], c: 1},
+            {q: "Diseconomies of scale lead to:", a: ["Lower costs", "Higher average costs", "Higher profit", "Better communication"], c: 1},
+            {q: "What is a 'natural monopoly'?", a: ["A small shop", "Industry where one firm is most efficient", "A farmer", "A tech startup"], c: 1},
+            {q: "Small firms survive because:", a: ["They have huge costs", "Personal service and niche markets", "They dominate", "They have limited resources"], c: 1},
+            {q: "Public sector firms are owned by:", a: ["Individuals", "Shareholders", "The state/Gov", "Foreigners"], c: 2},
+            {q: "Private sector firms aim to:", a: ["Maximize social welfare", "Maximize profit", "Collect taxes", "Lower prices only"], c: 1},
+            {q: "Capital intensive production uses more:", a: ["Labor", "Machines", "Land", "Time"], c: 1},
+            {q: "Labor intensive production uses more:", a: ["Robots", "Humans", "Computers", "Land"], c: 1}
+        ],
+        "4. Government and the macroeconomy": [
+            {q: "GDP stands for:", a: ["Gross Domestic Product", "Government Debt Price", "Global Data Point", "General Demand Power"], c: 0},
+            {q: "Inflation is defined as:", a: ["A fall in prices", "A persistent rise in general price levels", "Higher employment", "Economic growth"], c: 1},
+            {q: "Fiscal policy involves changes in:", a: ["Interest rates", "Taxation and spending", "The money supply", "Exchange rates"], c: 1},
+            {q: "Monetary policy is primarily managed by:", a: ["The Treasury", "The Central Bank", "Commercial Banks", "The IMF"], c: 1},
+            {q: "A budget surplus occurs when:", a: ["Spending > Tax", "Tax > Spending", "Tax = Spending", "Debt is zero"], c: 1},
+            {q: "A budget deficit occurs when:", a: ["Tax > Spending", "Spending > Tax", "Tax = Spending", "Surplus is high"], c: 1},
+            {q: "Direct taxes are levied on:", a: ["Goods and services", "Income and wealth", "Imports", "Value added"], c: 1},
+            {q: "Indirect taxes are levied on:", a: ["Salaries", "Spending on goods/services", "Inheritance", "Company profit"], c: 1},
+            {q: "Unemployment caused by a fall in total demand is:", a: ["Frictional", "Structural", "Cyclical", "Seasonal"], c: 2},
+            {q: "Frictional unemployment is caused by:", a: ["Recession", "Time between jobs", "Robots", "The weather"], c: 1},
+            {q: "Structural unemployment is caused by:", a: ["Lack of demand", "Declining industries/New tech", "Changing seasons", "Moving home"], c: 1},
+            {q: "The CPI is used to measure:", a: ["Economic growth", "Inflation", "Wealth inequality", "Exchange rates"], c: 1},
+            {q: "Supply-side policies aim to:", a: ["Increase demand", "Increase productive capacity", "Lower exchange rates", "Increase the budget deficit"], c: 1},
+            {q: "Real GDP is adjusted for:", a: ["Taxes", "Inflation", "Population", "Exports"], c: 1},
+            {q: "A 'progressive' tax means:", a: ["The rate stays the same", "The rate increases as income increases", "The poor pay more", "It only applies to businesses"], c: 1},
+            {q: "A 'regressive' tax means:", a: ["Rich pay higher %", "Poor pay higher % of income", "Everyone pays same amount", "No one pays"], c: 1},
+            {q: "Full employment is a govt goal because it:", a: ["Raises tax revenue and GDP", "Lowers prices", "Increases debt", "Lowers productivity"], c: 0},
+            {q: "Price stability means govt aims for:", a: ["High inflation", "Low and stable inflation", "Zero prices", "Fixed exchange rates"], c: 1},
+            {q: "Expansionary fiscal policy involves:", a: ["Cutting taxes / Increasing spending", "Raising taxes / Cutting spending", "Raising interest rates", "Cutting money supply"], c: 0},
+            {q: "Contractionary fiscal policy aims to:", a: ["Increase growth", "Reduce inflation", "Increase spending", "Lower unemployment"], c: 1},
+            {q: "Economic growth leads to:", a: ["Higher living standards", "Lower tax revenue", "Higher poverty", "Lower GDP"], c: 0},
+            {q: "Hyperinflation is:", a: ["Stable prices", "Extremely rapid/out of control inflation", "Slow growth", "Falling prices"], c: 1},
+            {q: "Deflation is:", a: ["Rising prices", "Persistent fall in general price level", "Good for growth", "Higher taxes"], c: 1},
+            {q: "Cost-push inflation is caused by:", a: ["Higher demand", "Higher production costs", "Lower taxes", "Better tech"], c: 1},
+            {q: "Demand-pull inflation is caused by:", a: ["Higher costs", "Excessive total demand", "Higher interest rates", "Global recession"], c: 1},
+            {q: "Which is a government macroeconomic aim?", a: ["Low profit", "Price stability", "High unemployment", "Slow growth"], c: 1},
+            {q: "A tax on company profit is called:", a: ["VAT", "Corporation tax", "Income tax", "Excise duty"], c: 1},
+            {q: "Inheritance tax is a:", a: ["Indirect tax", "Direct tax", "Subsidy", "Quota"], c: 1},
+            {q: "Tariffs are taxes on:", a: ["Exports", "Imports", "Local goods", "Income"], c: 1},
+            {q: "Public spending includes:", a: ["Healthcare and Education", "Buying private cars", "Foreign vacations", "Individual grocery bills"], c: 0},
+            {q: "Base rate is set by:", a: ["Walmart", "The Central Bank", "The Treasury", "Your local bank"], c: 1},
+            {q: "Monetary policy can use:", a: ["Tax hikes", "Interest rate changes", "Minimum wage laws", "Nationalization"], c: 1},
+            {q: "Supply-side policy example:", a: ["Lowering interest rates", "Investing in education/training", "Raising income tax", "Printing money"], c: 1},
+            {q: "Deregulation is a:", a: ["Fiscal policy", "Supply-side policy", "Monetary policy", "Trade barrier"], c: 1},
+            {q: "Privatization means:", a: ["Selling state firms to private sector", "Gov buying firms", "Banning competition", "Raising taxes"], c: 0},
+            {q: "Redistribution of income is done through:", a: ["Monopolies", "Progressive taxes and benefits", "Quotas", "Higher interest rates"], c: 1},
+            {q: "Conflict of aims: Growth vs ...", a: ["Jobs", "Environment/Inflation", "Development", "Education"], c: 1},
+            {q: "Conflict of aims: Lowering unemployment vs ...", a: ["Better schools", "Inflation", "Growth", "Tax revenue"], c: 1},
+            {q: "Government failure is when:", a: ["Market works", "Intervention makes allocation worse", "Prices fall", "Growth is 10%"], c: 1},
+            {q: "Public debt is money owed by:", a: ["Firms", "Individuals", "The Government", "Other countries"], c: 2}
+        ],
+        "5. Economic development": [
+            {q: "The Human Development Index (HDI) includes:", a: ["Only GDP", "Life expectancy, education, and income", "Pollution levels", "Birth rates only"], c: 1},
+            {q: "Absolute poverty occurs when a person:", a: ["Earns less than the average", "Cannot meet basic needs", "Has no car", "Pays high taxes"], c: 1},
+            {q: "Relative poverty is measured against:", a: ["Basic survival", "The average income in that society", "Global standards", "The price of bread"], c: 1},
+            {q: "Developing countries typically have a high percentage of workers in:", a: ["Primary sector", "Secondary sector", "Tertiary sector", "Quaternary sector"], c: 0},
+            {q: "Economic growth is a rise in:", a: ["Population", "Real GDP", "Taxes", "Imports"], c: 1},
+            {q: "Primary sector includes:", a: ["Mining/Farming", "Manufacturing", "Banking", "Retail"], c: 0},
+            {q: "Secondary sector involves:", a: ["Farming", "Factory/Manufacturing/Construction", "Banks", "Shops"], c: 1},
+            {q: "Tertiary sector involves:", a: ["Farming", "Factories", "Services/Banking/Tourism", "Fishing"], c: 2},
+            {q: "Developed countries usually have more workers in:", a: ["Agriculture", "Manufacturing", "Services", "Mining"], c: 2},
+            {q: "Life expectancy is:", a: ["Total years a person lives", "Average age people are expected to live", "Maximum age ever reached", "Number of births"], c: 1},
+            {q: "Infant mortality rate is deaths of children under:", a: ["1 year old", "5 years old", "10 years old", "18 years old"], c: 0},
+            {q: "A high literacy rate indicates:", a: ["Poor schools", "High development", "Low GDP", "High poverty"], c: 1},
+            {q: "Birth rate is number of births per:", a: ["100 people", "1,000 people", "Million people", "Family"], c: 1},
+            {q: "Death rate is number of deaths per:", a: ["100 people", "1,000 people", "Million people", "Hospital"], c: 1},
+            {q: "A 'demographic transition' usually involves a fall in:", a: ["Life expectancy", "Birth and death rates", "GDP", "Urbanization"], c: 1},
+            {q: "Population growth rate =", a: ["Birth rate - Death rate + Net migration", "Births + Deaths", "Immigrants only", "Deaths / Births"], c: 0},
+            {q: "Over-population occurs when there are:", a: ["Too many old people", "Too many people for the resources", "Tall buildings", "High wages"], c: 1},
+            {q: "Foreign Direct Investment (FDI) involves:", a: ["Buying foreign currency", "Firms investing in another country", "Government aid", "Tourists spending money"], c: 1},
+            {q: "Microfinance helps poor people by providing:", a: ["Large industrial loans", "Small loans and banking services", "Free food", "Cars"], c: 1},
+            {q: "Foreign aid can be:", a: ["Grants, loans, or technical help", "Only taxes", "Banning trade", "War"], c: 0},
+            {q: "Multinational Corporations (MNCs) operate in:", a: ["Only one country", "More than one country", "Only the primary sector", "Local markets only"], c: 1},
+            {q: "FDI benefits a host country by:", a: ["Lowering GDP", "Providing jobs and technology", "Increasing poverty", "Closing local firms"], c: 1},
+            {q: "Drawback of MNCs:", a: ["Provide jobs", "May repatriate profits/exploit labor", "Bring tech", "Lower prices"], c: 1},
+            {q: "Standard of living is measured by:", a: ["GDP per head", "Total debt", "Number of cars", "Price of gold"], c: 0},
+            {q: "Human capital refers to:", a: ["Machinery", "Skills, knowledge, and health of workers", "Number of people", "Cash"], c: 1},
+            {q: "Infrastructure includes:", a: ["Roads, ports, power, and water", "Individual luxury items", "Only schools", "Clothing stores"], c: 0},
+            {q: "Dependency ratio is ratio of non-workers to:", a: ["Old people", "Children", "The working-age population", "The government"], c: 2},
+            {q: "An ageing population has high:", a: ["Birth rates", "Proportion of old people", "Number of children", "Employment"], c: 1},
+            {q: "Urbanization is movement of people to:", a: ["Farms", "Cities", "Other countries", "The coast"], c: 1},
+            {q: "Net migration is:", a: ["Immigration - Emigration", "Births - Deaths", "Total tourists", "Total workers"], c: 0},
+            {q: "Sustainability means meeting needs without:", a: ["Using any resources", "Compromising future generations", "Making profit", "Paying tax"], c: 1},
+            {q: "External debt is money owed to:", a: ["Local people", "Foreign lenders", "The central bank", "Staff"], c: 1},
+            {q: "Which is a reason for low development?", a: ["High literacy", "Lack of infrastructure/conflict", "Low birth rates", "Political stability"], c: 1},
+            {q: "Economic development is broader than:", a: ["GDP growth alone", "Health", "Education", "Happiness"], c: 0},
+            {q: "Wealth is:", a: ["Monthly income", "Total value of assets owned", "A salary", "A tax"], c: 1},
+            {q: "Income is:", a: ["A stock of assets", "A flow of money earned over time", "A house", "A gold bar"], c: 1},
+            {q: "Standard of living might not rise with GDP if:", a: ["Pollution increases/Inequality rises", "Debt falls", "Prices fall", "Jobs are created"], c: 0},
+            {q: "A 'Vicious Cycle of Poverty' is caused by:", a: ["High savings", "Low income leads to low savings and low investment", "Free trade", "Better schools"], c: 1},
+            {q: "Landlocked countries often face:", a: ["Higher trade costs", "Easy shipping", "Better weather", "No taxes"], c: 0},
+            {q: "Better healthcare usually leads to:", a: ["Lower life expectancy", "Higher infant mortality", "Higher life expectancy", "Higher death rates"], c: 2}
+        ],
+        "6. International trade and globalization": [
+            {q: "A tariff is a:", a: ["Limit on quantity", "Tax on imported goods", "Subsidy for exports", "Total ban on trade"], c: 1},
+            {q: "A quota is a:", a: ["Tax", "Limit on the quantity of imports", "Trade agreement", "Currency devaluation"], c: 1},
+            {q: "What is an 'export'?", a: ["Buying from abroad", "Selling goods to another country", "A government tax", "A shipping fee"], c: 1},
+            {q: "What is an 'import'?", a: ["Selling abroad", "Buying goods from another country", "A gift", "A limit"], c: 1},
+            {q: "Free trade means:", a: ["Zero price", "Trade without barriers like tariffs/quotas", "No imports", "Global government"], c: 1},
+            {q: "Globalization has led to:", a: ["Less international trade", "Increased global integration", "Higher trade barriers", "Economic isolation"], c: 1},
+            {q: "The WTO stands for:", a: ["World Tourism Organization", "World Trade Organization", "Work Towards Ownership", "World Tax Office"], c: 1},
+            {q: "Protectionism aims to:", a: ["Increase imports", "Protect domestic industries", "Encourage free trade", "Lower taxes"], c: 1},
+            {q: "A 'trade bloc' is a group of countries that:", a: ["Ban trade", "Reduce trade barriers between themselves", "Use different currencies", "Tax each other heavily"], c: 1},
+            {q: "Exchange rate is:", a: ["Tax rate", "Price of one currency in another", "Interest rate", "Growth rate"], c: 1},
+            {q: "Depreciation of a currency makes exports:", a: ["More expensive", "Cheaper", "Useless", "Illegal"], c: 1},
+            {q: "Appreciation of a currency makes imports:", a: ["Cheaper", "More expensive", "Impossible", "Higher taxed"], c: 0},
+            {q: "A current account deficit means:", a: ["Exports > Imports", "Imports > Exports", "The budget is balanced", "Currency is strong"], c: 1},
+            {q: "A current account surplus means:", a: ["Imports > Exports", "Exports > Imports", "Debt is high", "Prices are low"], c: 1},
+            {q: "Visible trade refers to:", a: ["Trade in services", "Trade in physical goods", "Invisible ink", "Digital trade"], c: 1},
+            {q: "Invisible trade refers to:", a: ["Physical goods", "Trade in services (Tourism/Banking)", "Smuggling", "Black markets"], c: 1},
+            {q: "Fixed exchange rate is set by:", a: ["The market", "The Government/Central Bank", "Individuals", "Shopkeepers"], c: 1},
+            {q: "Floating exchange rate is set by:", a: ["Supply and Demand", "The Government", "The WTO", "Banks"], c: 0},
+            {q: "An embargo is a:", a: ["Tax", "Total ban on trade with a country", "Subsidy", "Trade deal"], c: 1},
+            {q: "Comparative advantage is about producing at:", a: ["Higher cost", "Lower opportunity cost", "Zero cost", "Highest price"], c: 1},
+            {q: "Specialization in trade can lead to:", a: ["Lower global output", "Interdependence and efficiency", "Higher prices for all", "Isolation"], c: 1},
+            {q: "Floating exchange rates are determined by:", a: ["Fixed gold price", "Market forces of supply and demand", "The UN", "Interest rates only"], c: 1},
+            {q: "Current account includes:", a: ["Visible and Invisible trade", "Only loans", "Just foreign aid", "Share prices"], c: 0},
+            {q: "Foreign exchange market (FOREX) is where:", a: ["Food is sold", "Currencies are traded", "Stocks are sold", "Taxes are paid"], c: 1},
+            {q: "MNCs can benefit host countries by:", a: ["Exploiting labor", "Providing FDI and jobs", "Causing pollution", "Moving profits"], c: 1},
+            {q: "MNCs may harm host countries by:", a: ["Increasing competition", "Driving local firms out of business", "Lowering prices", "Providing tech"], c: 1},
+            {q: "Globalization benefits consumers through:", a: ["Lower choice", "Greater variety and lower prices", "Higher tariffs", "Slower shipping"], c: 1},
+            {q: "Drawback of globalization for firms:", a: ["Larger markets", "Increased international competition", "Cheaper labor", "Better tech"], c: 1},
+            {q: "Current account deficit can be caused by:", a: ["High quality exports", "Strong currency/High inflation", "Global boom", "Low interest rates"], c: 1},
+            {q: "Exchange rate depreciation makes imports:", a: ["Cheaper", "More expensive", "The same", "Zero"], c: 1},
+            {q: "A 'devaluation' is a fall in a:", a: ["Floating rate", "Fixed rate", "Interest rate", "Tax rate"], c: 1},
+            {q: "A 'revaluation' is a rise in a:", a: ["Fixed exchange rate", "Floating exchange rate", "Price of bread", "Debt level"], c: 0},
+            {q: "Primary product dependence is a problem because:", a: ["Prices are stable", "Prices are volatile and may fall", "Mining is fun", "Wages are too high"], c: 1},
+            {q: "Trade wars involve:", a: ["Free trade deals", "Retaliatory tariffs and barriers", "Peace treaties", "Shared currencies"], c: 1},
+            {q: "Globalization allows for:", a: ["Global supply chains", "Isolated markets", "Zero trade", "Fixed prices everywhere"], c: 0},
+            {q: "Dumping is selling exports:", a: ["At very high prices", "Below cost of production", "To friends only", "At market price"], c: 1},
+            {q: "Administrative barriers include:", a: ["Tariffs", "Excessive paperwork/safety standards", "Quotas", "Subsidies"], c: 1},
+            {q: "Net primary income includes:", a: ["Profit and interest from abroad", "Selling cars", "Tourism", "Insurance"], c: 0},
+            {q: "Secondary income includes:", a: ["Dividends", "Foreign aid/remittances", "Banking services", "Mining"], c: 1},
+            {q: "International specialization increases:", a: ["Scarcity", "Global living standards", "Trade barriers", "Inflation"], c: 1}
+        ]
+    };
+
+    let currentCat = "", round = 1, turn = 0, bossHP = 500, maxBossHP = 500, timerInterval, isGambling = false;
+    let numTeams = 4;
+    let teams = [];
+    let tttBoard = ['', '', '', '', '', '', '', '', ''], tttActive = false;
+    let streak = 0, maxStreak = 0, combo = 0, totalQuestions = 0, correctAnswers = 0;
+
+    window.addEventListener('DOMContentLoaded', () => {
+        setTeamCount(4);
+        document.getElementById('btn-team-4').style.background = 'var(--blue)';
+
+        const list = document.getElementById('cat-list');
+        const categories = Object.keys(IGCSE_BANK);
+        const gradients = [
+            'linear-gradient(135deg, #667eea 0%, #764ba2 100%)',
+            'linear-gradient(135deg, #f093fb 0%, #f5576c 100%)',
+            'linear-gradient(135deg, #4facfe 0%, #00f2fe 100%)',
+            'linear-gradient(135deg, #43e97b 0%, #38f9d7 100%)',
+            'linear-gradient(135deg, #fa709a 0%, #fee140 100%)',
+            'linear-gradient(135deg, #30cfd0 0%, #330867 100%)'
+        ];
+        
+        categories.forEach((cat, idx) => {
+            const b = document.createElement('button'); 
+            b.className = "btn fade-in"; 
+            b.style.background = gradients[idx % gradients.length];
+            b.style.animationDelay = (idx * 0.1) + 's';
+            b.innerText = cat; 
+            b.onclick = () => { currentCat = cat; startNewRound(); };
+            list.appendChild(b);
+        });
+    });
+
+    function setTeamCount(n, btnElement = null) {
+        numTeams = n;
+        if(btnElement) {
+            const btns = btnElement.parentElement.querySelectorAll('.small-btn');
+            btns.forEach(b => b.style.background = '#2d3748');
+            btnElement.style.background = 'var(--blue)';
+        }
+        const container = document.getElementById('team-name-inputs');
+        container.innerHTML = '';
+        for(let i=1; i<=n; i++) {
+            container.innerHTML += `<input type="text" id="team-name-${i}" value="TEAM ${i}" style="background: #1a202c; color:white; width: 28%; min-width: 120px; text-align: center; border: 2px solid var(--gold); border-radius: 8px; padding: 10px; font-size: 1.2rem; font-weight: bold; margin: 5px;">`;
+        }
+    }
+
+    function startNewRound() {
+        document.getElementById('menu-screen').style.display = 'none';
+        const activeTeams = document.querySelectorAll('#team-name-inputs input');
+        teams = [];
+        activeTeams.forEach((input, index) => {
+            let tName = input.value.trim() || `TEAM ${index + 1}`;
+            teams.push({id: tName, hp: 100, pb: 25, alive: true});
+        });
+        
+        round = 1; // Start at round 1
+        maxBossHP = 500;
+        bossHP = maxBossHP;
+        
+        document.getElementById('sfx-boss').play();
+        showTransition(`🔥 BOSS 1 ENGAGED! 🔥`, (turn % teams.length));
+    }
+
+    function showTransition(status, teamIdx, type = "normal") {
+        const overlay = document.getElementById('event-screen');
+        const img = document.getElementById('event-image');
+        const statTxt = document.getElementById('event-status');
+        document.getElementById('battle-screen').style.display = 'none';
+        overlay.style.display = 'flex'; 
+        img.style.display = 'none';
+        statTxt.innerText = status;
+        
+        if (status.includes("CORRECT") || status.includes("REVIVED") || status.includes("DODGED") || status.includes("SAINT")) {
+            statTxt.style.color = "var(--green)";
+        } else {
+            statTxt.style.color = "var(--red)";
+        }
+        
+        if (type === "death") { 
+            img.src = "zombie.png";
+            img.style.display = 'block'; 
+        } else if (type === "guardian") { 
+            img.src = "guardian.png";
+            img.style.display = 'block'; 
+            statTxt.style.color = "var(--blue)"; 
+        }
+        
+        document.getElementById('event-next').innerText = `⚡ ${teams[teamIdx].id} UP NEXT... ⚡`;
+        setTimeout(() => { 
+            overlay.style.display = 'none'; 
+            document.getElementById('battle-screen').style.display = 'block'; 
+            runTurnLogic(); 
+        }, 2000); 
+    }
+
+    function runTurnLogic() {
+        if (!teams.some(t => t.alive)) { endGame("💀 TOTAL DEFEAT: GAME OVER 💀"); return; }
+        if (!teams[turn].alive) {
+            if (Math.random() < 0.3) { 
+                teams[turn].alive = true; 
+                teams[turn].hp = 30; 
+                showTransition("✨ GUARDIAN ANGEL! ✨", turn, "guardian"); 
+                return; 
+            } else { 
+                turn = (turn + 1) % teams.length; 
+                runTurnLogic(); 
+                return; 
+            }
+        }
+        loadQuestion();
+    }
+
+    function loadQuestion() {
+        totalQuestions++;
+        const qPool = IGCSE_BANK[currentCat];
+        const qData = qPool[Math.floor(Math.random() * qPool.length)];
+        document.getElementById('q-text').innerText = qData.q;
+        const grid = document.getElementById('options-grid'); 
+        grid.innerHTML = ''; 
+        isGambling = false;
+        let originalCorrectText = qData.a[qData.c];
+        let shuffledOptions = [...qData.a].sort(() => Math.random() - 0.5);
+        const optionGradients = ['linear-gradient(135deg, #667eea 0%, #764ba2 100%)', 'linear-gradient(135deg, #f093fb 0%, #f5576c 100%)', 'linear-gradient(135deg, #4facfe 0%, #00f2fe 100%)', 'linear-gradient(135deg, #43e97b 0%, #38f9d7 100%)'];
+        shuffledOptions.forEach((opt, idx) => {
+            const b = document.createElement('button');
+            b.className = "btn option-btn fade-in";
+            b.style.background = optionGradients[idx];
+            b.innerText = opt;
+            b.onclick = () => handleAnswer(opt === originalCorrectText);
+            grid.appendChild(b);
+        });
+        startTimer(); 
+        updateUI();
+    }
+
+    function startTimer() {
+        clearInterval(timerInterval);
+        let current = (round === 1) ? 12 : (round === 2 ? 11 : 10);
+        const timerDisplay = document.getElementById('timer-display');
+        timerDisplay.innerText = current + "s";
+        timerInterval = setInterval(() => {
+            current -= 1; 
+            timerDisplay.innerText = current + "s";
+            if (current <= 3) { timerDisplay.style.color = "var(--red)"; timerDisplay.style.animation = "shake 0.3s infinite"; }
+            if(current <= 0) { 
+                clearInterval(timerInterval); 
+                if(round === 3) killTeamInstantly(); else handleAnswer(false);
+            }
+        }, 1000);
+    }
+
+    function killTeamInstantly() {
+        teams[turn].hp = 0; teams[turn].alive = false; 
+        document.getElementById('sfx-fart').play();
+        setTimeout(() => document.getElementById('sfx-zombie').play(), 500);
+        turn = (turn + 1) % teams.length; 
+        showTransition("⚡ LETHAL TIMER! ⚡", turn, "death");
+    }
+
+    function handleAnswer(correct) {
+        clearInterval(timerInterval);
+        document.getElementById('timer-display').style.color = "var(--gold)";
+        document.getElementById('timer-display').style.animation = "timerGlow 1s infinite";
+        if(correct) {
+            correctAnswers++; document.getElementById('sfx-yay').play();
+            streak++; maxStreak = Math.max(maxStreak, streak);
+            combo = Math.min(100, combo + 20);
+            let damage = 50;
+            if (streak >= 5) { damage += 25; document.getElementById('combat-log').innerText = "🔥 STREAK BONUS +25 DMG! 🔥"; }
+            if (streak >= 10) { damage += 50; document.getElementById('combat-log').innerText = "💥 MEGA STREAK +75 DMG! 💥"; }
+            bossHP -= damage;
+            teams[turn].pb += (isGambling ? 20 : 10);
+            if(bossHP <= 0) { roundComplete(); return; }
+            turn = (turn + 1) % teams.length; 
+            showTransition("✅ CORRECT! ✅", turn);
+        } else { streak = 0; combo = Math.max(0, combo - 30); processDamage(); }
+    }
+
+    function processDamage() {
+        let penalty = isGambling ? 30 : 20;
+        let futureHP = teams[turn].hp - penalty;
+        if (futureHP <= 0 && Math.random() < 0.5) startTTT(); 
+        else {
+            teams[turn].hp = Math.max(0, futureHP);
+            if(teams[turn].hp === 0) {
+                document.getElementById('sfx-fart').play();
+                setTimeout(() => document.getElementById('sfx-zombie').play(), 500);
+                teams[turn].alive = false; turn = (turn + 1) % teams.length; 
+                showTransition("💀 ELIMINATED 💀", turn, "death");
+            } else { 
+                document.getElementById('sfx-ohno').play();
+                turn = (turn + 1) % teams.length; 
+                showTransition("❌ WRONG! ❌", turn); 
+            }
+        }
+    }
+
+    function reviveOther() {
+        if(teams[turn].pb >= 100) {
+            const deadIdx = teams.findIndex(t => !t.alive);
+            if(deadIdx !== -1) {
+                teams[turn].pb -= 100; teams[deadIdx].alive = true; teams[deadIdx].hp = 50;
+                if (Math.random() < 0.60) {
+                    teams[turn].pb += 300; teams[turn].hp = 100; 
+                    document.getElementById('combat-log').innerHTML = `<span style="color:var(--green); font-size: 2.2rem; text-shadow: 0 0 20px var(--green);">🎖️ SAINT! REIMBURSED + $200 + MAX HP! 🎖️</span>`; 
+                } else {
+                    document.getElementById('combat-log').innerText = `👼 ${teams[deadIdx].id} REVIVED! 👼`;
+                }
+                updateUI();
+            }
+        }
+    }
+
+    function startTTT() {
+        tttBoard = ['', '', '', '', '', '', '', '', '']; tttActive = false;
+        document.getElementById('battle-screen').style.display = 'none';
+        document.getElementById('ttt-screen').style.display = 'flex';
+        renderTTT(); setTimeout(computerMove, 800);
+    }
+    
+    function renderTTT() {
+        const grid = document.getElementById('ttt-grid'); grid.innerHTML = '';
+        tttBoard.forEach((val, i) => {
+            const cell = document.createElement('div'); cell.className = 'ttt-cell'; cell.innerText = val;
+            cell.style.color = val === 'X' ? 'var(--red)' : 'var(--blue)';
+            cell.onclick = () => playerMove(i); grid.appendChild(cell);
+        });
+    }
+    
+    function playerMove(i) {
+        if (!tttActive || tttBoard[i] !== '') return;
+        tttBoard[i] = 'O'; renderTTT();
+        if (checkWin(tttBoard, 'O')) { endTTT(true); return; }
+        if (!tttBoard.includes('')) { endTTT(false); return; }
+        tttActive = false; setTimeout(computerMove, 600);
+    }
+    
+    function computerMove() {
+        let bestScore = -Infinity; let move;
+        if (Math.random() < 0.4) {
+            let empty = []; for (let i = 0; i < 9; i++) if (tttBoard[i] === '') empty.push(i);
+            if (empty.length > 0) { move = empty[Math.floor(Math.random() * empty.length)]; executeComputerMove(move); return; }
+        }
+        for (let i = 0; i < 9; i++) {
+            if (tttBoard[i] === '') {
+                tttBoard[i] = 'X'; let score = minimax(tttBoard, 0, false); tttBoard[i] = '';
+                if (score > bestScore) { bestScore = score; move = i; }
+            }
+        }
+        executeComputerMove(move);
+    }
+
+    function executeComputerMove(move) {
+        tttBoard[move] = 'X'; renderTTT();
+        if (checkWin(tttBoard, 'X')) { endTTT(false); return; }
+        if (!tttBoard.includes('')) { endTTT(false); return; }
+        tttActive = true;
+    }
+    
+    function minimax(board, depth, isMaximizing) {
+        if (checkWin(board, 'X')) return 10; if (checkWin(board, 'O')) return -10; if (!board.includes('')) return 0;
+        if (isMaximizing) {
+            let bestScore = -Infinity;
+            for (let i = 0; i < 9; i++) { if (board[i] === '') { board[i] = 'X'; let score = minimax(board, depth + 1, false); board[i] = ''; bestScore = Math.max(score, bestScore); } }
+            return bestScore;
+        } else {
+            let bestScore = Infinity;
+            for (let i = 0; i < 9; i++) { if (board[i] === '') { board[i] = 'O'; let score = minimax(board, depth + 1, true); board[i] = ''; bestScore = Math.min(score, bestScore); } }
+            return bestScore;
+        }
+    }
+    
+    function checkWin(b, p) {
+        const wins = [[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
+        return wins.some(w => w.every(i => b[i] === p));
+    }
+    
+    function endTTT(won) {
+        setTimeout(() => {
+            document.getElementById('ttt-screen').style.display = 'none';
+            if (won) { document.getElementById('sfx-yay').play(); turn = (turn + 1) % teams.length; showTransition("🛡️ DODGED! 🛡️", turn); }
+            else { teams[turn].hp = 0; teams[turn].alive = false; document.getElementById('sfx-fart').play(); setTimeout(() => document.getElementById('sfx-zombie').play(), 500); turn = (turn + 1) % teams.length; showTransition("💀 ELIMINATED 💀", turn, "death"); }
+        }, 1500);
+    }
+
+    function buySkip() { if(teams[turn].pb >= 50) { teams[turn].pb -= 50; turn = (turn + 1) % teams.length; showTransition("⏭️ SKIPPED! ⏭️", turn); } }
+    function addTime() { if(teams[turn].pb >= 25) { teams[turn].pb -= 25; startTimer(); updateUI(); } }
+    function buyHP() { if(teams[turn].pb >= 25) { teams[turn].pb -= 25; teams[turn].hp += 10; updateUI(); } }
+    function gambleTurn() { if(!isGambling) { isGambling = true; document.getElementById('combat-log').innerText = "💰 GAMBLE ACTIVE! 💰"; } }
+
+    function roundComplete() {
+        if (round < 3) { 
+            round++; 
+            const bossBox = document.getElementById('boss-box');
+            bossBox.className = 'box boss-round-' + round;
+            if (round === 2) maxBossHP = 1500;
+            else if (round === 3) { maxBossHP = 4000; document.getElementById('main-body').classList.add('void-bg'); bossBox.classList.add('shake'); }
+            bossHP = maxBossHP; 
+            showTransition(`🎉 BOSS ${round-1} VANQUISHED! 🎉`, (turn % teams.length)); 
+        } else { endGame("🏆 CAMPAIGN COMPLETE: WORLD SAVED! 🏆"); }
+    }
+    
+    function endGame(msg) {
+        document.getElementById('sfx-boss').pause();
+        document.getElementById('battle-screen').style.display = 'none';
+        document.getElementById('proud-screen').style.display = 'flex'; 
+        document.getElementById('win-message').innerText = msg;
+        const accuracy = totalQuestions > 0 ? Math.round((correctAnswers / totalQuestions) * 100) : 0;
+        document.getElementById('final-stats').innerHTML = `📊 Questions: ${totalQuestions} | ✅ Correct: ${correctAnswers} | 📈 Accuracy: ${accuracy}%<br>🔥 Max Streak: ${maxStreak} | 💪 Teams Survived: ${teams.filter(t => t.alive).length}/${teams.length}`;
+        document.getElementById('sfx-proud').play();
+    }
+    
+    function updateUI() {
+        document.getElementById('boss-hp-bar').style.width = (bossHP/maxBossHP)*100 + "%";
+        document.getElementById('boss-hp-text').innerText = `HP: ${bossHP}/${maxBossHP}`;
+        document.getElementById('round-info').innerText = `⚔️ ROUND ${round}/3`;
+        document.getElementById('streak-display').innerText = `🔥 STREAK: ${streak}`;
+        document.getElementById('combo-bar').style.width = combo + "%";
+        const ui = document.getElementById('teams-ui');
+        ui.innerHTML = teams.map((t, i) => `
+            <div class="team-card ${i === turn ? 'active-team' : ''}" style="${!t.alive ? 'opacity:0.3; background: linear-gradient(135deg, #300 0%, #100 100%);' : ''}">
+                <b>🛡️ ${t.id}</b><br>❤️ HP: ${t.hp} | 💰 PB: $${t.pb}
+            </div>
+        `).join('');
+    }
+
+    function createParticles() {
+        const container = document.getElementById('particles');
+        for (let i = 0; i < 50; i++) {
+            const particle = document.createElement('div');
+            particle.className = 'particle';
+            particle.style.left = Math.random() * 100 + '%';
+            particle.style.animationDelay = Math.random() * 15 + 's';
+            particle.style.animationDuration = (10 + Math.random() * 10) + 's';
+            container.appendChild(particle);
+        }
+    }
+</script>
+</body>
+</html>
